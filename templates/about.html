@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <!-- Header Message -->
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="fw-bold mb-4 fs-1 animate-float">Empowering <span class="text-primary italic-font">Student</span>
+                Knowledge</h1>
+            <p class="lead text-muted px-lg-5">SkillExchange is a grassroots platform designed by students, for
+                students. We believe that everyone has something valuable to teach and everyone has something exciting
+                to learn.</p>
+        </div>
+    </div>
+
+    <!-- Vision & Mission -->
+    <div class="row g-5 pt-4">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-lg p-5 rounded-4 bg-white vision-card hover-shadow-lg scale-hover">
+                <div class="mb-4 text-primary fs-3">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <h5 class="fw-bold mb-3 fs-3">Our Vision</h5>
+                <p class="text-muted small lh-lg">To create a decentralized learning ecosystem where high-quality
+                    education and niche skills are shared freely among college peers, breaking down barriers between
+                    departments and years.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-lg p-5 rounded-4 bg-white mission-card hover-shadow-lg scale-hover">
+                <div class="mb-4 text-secondary fs-3">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h5 class="fw-bold mb-3 fs-3">Our Mission</h5>
+                <p class="text-muted small lh-lg">We strive to build a more collaborative campus culture by facilitating
+                    peer-to-peer exchanges, encouraging community growth, and celebrating the diverse talents of every
+                    individual student.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="row mt-5 pt-lg-5 justify-content-center">
+        <div
+            class="col-lg-10 text-center py-5 rounded-4 bg-soft-primary shadow-sm border border-light-subtle contact-box">
+            <h5 class="fw-bold fs-4 mb-3">Get in Touch</h5>
+            <p class="text-muted small italic-font mb-4">Have questions? Want to collaborate? We'd love to hear from
+                you!</p>
+            <div class="d-flex justify-content-center gap-4 social-icons mt-4">
+                <a href="#" class="text-primary fs-4 opacity-75 hover-opacity-100 transition-all scale-hover"><i
+                        class="fa-brands fa-github"></i></a>
+                <a href="#" class="text-primary fs-4 opacity-75 hover-opacity-100 transition-all scale-hover"><i
+                        class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="text-primary fs-4 opacity-75 hover-opacity-100 transition-all scale-hover"><i
+                        class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="text-primary fs-4 opacity-75 hover-opacity-100 transition-all scale-hover"><i
+                        class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

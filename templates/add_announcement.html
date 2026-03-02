@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Post Announcement{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-primary py-4 text-center border-0">
+                    <h2 class="h3 fw-bold mb-0 text-white">Post an <span class="opacity-75">Announcement</span></h2>
+                    <p class="text-white-50 mb-0 mt-2 small">Share updates, study groups, or workshops with everyone.
+                    </p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form action="{{ url_for('add_announcement') }}" method="POST" class="needs-validation" novalidate>
+                        <div class="row g-4">
+                            <!-- Title -->
+                            <div class="col-12">
+                                <label for="title" class="form-label fw-bold text-dark">Announcement Title</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-0"><i
+                                            class="fa-solid fa-heading text-primary opacity-50"></i></span>
+                                    <input type="text" id="title" name="title"
+                                        class="form-control bg-light border-0 py-3"
+                                        placeholder="e.g. Study Group: Advanced React Patterns" required
+                                        maxlength="150">
+                                </div>
+                                <div class="invalid-feedback">Please provide a descriptive title.</div>
+                                <div class="form-text mt-1 small text-muted">A clear, concise title helps you reach more
+                                    people.</div>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="col-12">
+                                <label for="content" class="form-label fw-bold text-dark">Announcement Content</label>
+                                <textarea id="content" name="content" class="form-control bg-light border-0 py-3"
+                                    rows="6" placeholder="Describe the announcement in detail..." required></textarea>
+                                <div class="invalid-feedback">Please describe your announcement.</div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 text-center pt-3">
+                                <button type="submit"
+                                    class="btn btn-primary rounded-pill px-5 py-3 shadow-sm hover-grow transition-all">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>Post to Board
+                                </button>
+                                <div class="mt-4">
+                                    <a href="{{ url_for('announcements') }}"
+                                        class="btn btn-link text-decoration-none text-muted transition-all">
+                                        <i class="fa-solid fa-arrow-left me-1 small"></i> Back to All Announcements
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-grow:hover {
+        transform: scale(1.02);
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        box-shadow: none;
+        background-color: #fff !important;
+        border: 1px solid var(--bs-primary) !important;
+    }
+
+    .input-group-text {
+        border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    .form-control {
+        border-radius: 0 0.5rem 0.5rem 0;
+    }
+</style>
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                const content = document.getElementById('content').value.trim();
+                const title = document.getElementById('title').value.trim();
+
+                if (!form.checkValidity() || !content || !title) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+{% endblock %}

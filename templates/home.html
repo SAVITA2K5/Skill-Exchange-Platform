@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <!-- Hero Section -->
+    <div class="row align-items-center mb-5 g-5">
+        <div class="col-lg-7 text-center text-lg-start">
+            <h1 class="display-3 fw-bold mb-3 landing-header">
+                Share what you <span class="text-primary italic-font">know</span>. Learn what you <span
+                    class="text-secondary italic-font text-gradient">need</span>.
+            </h1>
+            <p class="lead mb-4 py-2 opacity-75">
+                Join the ultimate peer-to-peer skill exchange for college students. Connect, grow, and empower your
+                community through collaborative learning.
+            </p>
+            <div class="d-grid d-md-flex justify-content-lg-start justify-content-center gap-3">
+                <a href="{{ url_for('browse') }}"
+                    class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg fw-semibold ripple-effect">Browse Skills
+                    <i class="fa-solid fa-arrow-right ms-2 scale-hover"></i></a>
+                {% if not session['user_id'] %}
+                <a href="{{ url_for('register') }}"
+                    class="btn btn-outline-dark btn-lg rounded-pill px-5 fw-semibold border-2">Get Started</a>
+                {% else %}
+                <a href="{{ url_for('dashboard') }}"
+                    class="btn btn-outline-dark btn-lg rounded-pill px-5 fw-semibold border-2">My Dashboard</a>
+                {% endif %}
+            </div>
+            <div class="mt-5 stats-container d-flex justify-content-center justify-content-lg-start gap-4">
+                <div class="stat-item">
+                    <span class="fs-4 fw-bold text-primary">500+</span>
+                    <p class="small text-muted mb-0">Skills Shared</p>
+                </div>
+                <div class="stat-item border-start ps-4">
+                    <span class="fs-4 fw-bold text-dark">1.2k</span>
+                    <p class="small text-muted mb-0">Active Users</p>
+                </div>
+                <div class="stat-item border-start ps-4">
+                    <span class="fs-4 fw-bold text-secondary">850+</span>
+                    <p class="small text-muted mb-0">Successful Swaps</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5 text-center p-0">
+            <div class="hero-image-wrapper p-4">
+                <div class="card border-0 shadow-2xl rounded-3xl overflow-hidden glass-card p-3 animate-float">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600"
+                        alt="Students learning together" class="img-fluid rounded-2xl shadow-inner-custom">
+                    <div class="card-body py-4 px-2">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-soft-primary text-primary rounded-pill px-3 py-2 me-2">Design</span>
+                            <span class="badge bg-soft-success text-success rounded-pill px-3 py-2">Coding</span>
+                        </div>
+                        <h5 class="fw-bold fs-4">Explore peer-to-peer learning like never before.</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row pt-5 g-4 text-center">
+        <h2 class="fw-bold mb-5 fs-1">How it Works <span class="text-primary">Simply.</span></h2>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 feature-card rounded-3xl">
+                <div class="feature-icon-wrapper mb-4">
+                    <i class="fa-solid fa-list-check fs-2 text-primary"></i>
+                </div>
+                <h5 class="fw-bold mb-3">List Your Skills</h5>
+                <p class="text-muted small">Share your expertise in coding, music, design, or languages with your peers.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 feature-card rounded-3xl">
+                <div class="feature-icon-wrapper mb-4 text-secondary">
+                    <i class="fa-solid fa-graduation-cap fs-2"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Discover New Skills</h5>
+                <p class="text-muted small">Browse hundreds of skills shared by students across all college departments.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm p-4 feature-card rounded-3xl">
+                <div class="feature-icon-wrapper mb-4 text-success">
+                    <i class="fa-solid fa-handshake fs-2"></i>
+                </div>
+                <h5 class="fw-bold mb-3">Connect & Exchange</h5>
+                <p class="text-muted small">Send requests, connect with skill owners, and start your collaborative
+                    learning journey.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

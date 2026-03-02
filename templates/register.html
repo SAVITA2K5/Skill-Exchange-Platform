@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-2xl rounded-4 overflow-hidden shadow-heavy">
+                <div class="row g-0">
+                    <!-- Left: Display Image (Hidden on small screens) -->
+                    <div
+                        class="col-md-5 d-none d-md-block bg-primary text-white p-5 text-center d-flex flex-column justify-content-center">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&q=80&w=400"
+                            alt="Join Community"
+                            class="img-fluid rounded-2xl mb-4 shadow-lg border-2 border-primary-light">
+                        <h2 class="fw-bold fs-3 mb-2">Join Our Community</h2>
+                        <p class="small text-white-50">Empower yourself and your peers through shared knowledge. Start
+                            Your Journey Today.</p>
+                    </div>
+
+                    <!-- Right: Registration Form -->
+                    <div class="col-md-7 p-4 p-lg-5 bg-white">
+                        <div class="form-header-container mb-4">
+                            <h2 class="fw-bold text-dark fs-2 mb-2">Create an Account</h2>
+                        </div>
+                        <form action="{{ url_for('register') }}" method="POST" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="text"
+                                            class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                            id="floatingName" name="name" placeholder="Full Name" required
+                                            minlength="3">
+                                        <label for="floatingName" class="px-4 opacity-75">Full Name</label>
+                                        <div class="invalid-feedback px-3">Please provide your full name.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-floating mb-3">
+                                        <input type="email"
+                                            class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                            id="floatingEmail" name="email" placeholder="Email Address" required>
+                                        <label for="floatingEmail" class="px-4 opacity-75">Email Address</label>
+                                        <div class="invalid-feedback px-3">Please provide a valid email address.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <input type="text"
+                                            class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                            id="floatingDept" name="department" placeholder="Department" required>
+                                        <label for="floatingDept" class="px-4 opacity-75">Department</label>
+                                        <div class="invalid-feedback px-3">Please specify your department.</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select rounded-pill px-4 shadow-sm border-light-subtle"
+                                            id="floatingYear" name="year" required>
+                                            <option value="" selected disabled>Select Year</option>
+                                            <option value="1st Year">1st Year</option>
+                                            <option value="2nd Year">2nd Year</option>
+                                            <option value="3rd Year">3rd Year</option>
+                                            <option value="4th Year">4th Year</option>
+                                            <option value="Graduate">Graduate</option>
+                                        </select>
+                                        <label for="floatingYear" class="px-4 opacity-75">Year</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-floating mb-4">
+                                        <input type="password"
+                                            class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                            id="floatingPassword" name="password" placeholder="Password" required
+                                            minlength="6">
+                                        <label for="floatingPassword" class="px-4 opacity-75">Create Password</label>
+                                        <div class="invalid-feedback px-3">Password must be at least 6 characters.</div>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-2">
+                                    <button class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow-lg"
+                                        type="submit">Sign Up Now <i
+                                            class="fa-solid fa-arrow-right ms-2 scale-hover"></i></button>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <p class="text-muted small">Already part of the community? <a
+                                            href="{{ url_for('login') }}"
+                                            class="text-primary fw-semibold text-decoration-none">Log In</a></p>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

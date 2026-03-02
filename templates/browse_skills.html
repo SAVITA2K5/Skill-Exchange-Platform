@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Skills{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <!-- Page Header & Search Bar -->
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8 text-center text-lg-start">
+            <h1 class="fw-bold mb-4 fs-1">Discover <span class="text-primary">Skills</span> in Your Community</h1>
+            <p class="text-muted small mb-4 ms-lg-1">Find the perfect mentor, partner, or friend to learn something new
+                today.</p>
+            <form action="{{ url_for('browse') }}" method="GET" class="search-form-container">
+                <div class="input-group mb-3 bg-white shadow-lg rounded-pill p-2 border-light-subtle overflow-hidden">
+                    <span class="input-group-text bg-white border-0 ps-4 text-muted"><i
+                            class="fa-solid fa-magnifying-glass"></i></span>
+                    <input type="text" name="search" class="form-control border-0 shadow-none px-3"
+                        placeholder="Search skills by name (e.g., Python, Design)..." value="{{ search_query }}">
+                    <button class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm-hover"
+                        type="submit">Search</button>
+                </div>
+            </form>
+            <div class="d-flex flex-wrap gap-2 mt-4 ms-lg-1">
+                <a href="{{ url_for('browse') }}"
+                    class="btn btn-sm {% if not current_category %}btn-primary shadow-sm{% else %}btn-outline-secondary opacity-75{% endif %} rounded-pill px-4 py-2 border-light-subtle fw-semibold">All
+                    Categories</a>
+                {% for category in categories %}
+                <a href="{{ url_for('browse', category=category, search=search_query) }}"
+                    class="btn btn-sm {% if current_category == category %}btn-primary shadow-sm{% else %}btn-outline-secondary opacity-75{% endif %} rounded-pill px-4 py-2 border-light-subtle fw-semibold">{{
+                    category }}</a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills List -->
+    <div class="row g-4 pt-4">
+        {% if skills %}
+        {% for skill in skills %}
+        <div class="col-md-6 col-lg-4">
+            <div
+                class="card h-100 border-0 shadow-sm skill-card-browse p-4 rounded-3xl overflow-hidden bg-white hover-shadow-lg scale-hover">
+                <div class="d-flex justify-content-between mb-3 align-items-center">
+                    <span class="badge bg-soft-primary text-primary rounded-pill px-3 py-2 small fw-bold">{{
+                        skill.category }}</span>
+                    <span class="badge bg-soft-secondary text-secondary rounded-pill px-3 py-1 x-small fw-semibold">{{
+                        skill.level }}</span>
+                </div>
+                <div class="flex-grow-1">
+                    <h5 class="fw-bold mb-3 fs-5 line-clamp-2">{{ skill.skill_name }}</h5>
+                    <p class="text-muted small mb-4 line-clamp-3 italic-font opacity-75">"{{ skill.description }}"</p>
+                </div>
+                <div class="mt-auto border-top pt-4 d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-circle-user fs-4 text-primary me-2 opacity-50"></i>
+                        <span class="small fw-semibold text-dark">{{ skill.owner_name }}</span>
+                    </div>
+                    <a href="{{ url_for('skill_detail', id=skill.id) }}"
+                        class="btn btn-primary btn-sm rounded-pill px-4 py-2 fw-bold shadow-sm-hover scale-hover">View
+                        Details <i class="fa-solid fa-arrow-right small ms-1 rotate-hover"></i></a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col-12 py-5 text-center">
+            <div class="mb-4 opacity-25">
+                <i class="fa-solid fa-magnifying-glass-location fs-1"></i>
+            </div>
+            <h5 class="fw-bold mb-3">No skills found matching your search.</h5>
+            <p class="text-muted small">Try different keywords or browse all categories.</p>
+            <a href="{{ url_for('browse') }}" class="btn btn-outline-primary btn-sm rounded-pill px-4 mt-3">Reset
+                Filters</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

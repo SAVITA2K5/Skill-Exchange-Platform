@@ -1,0 +1,230 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-8 text-center text-md-start">
+            <h1 class="fw-bold fs-2 mb-2 p-3 pb-0">Welcome Back, <span class="text-primary italic-font">{{
+                    session['user_name'] }}</span></h1>
+            <p class="text-muted small px-3">Manage your skills and active learning requests here.</p>
+        </div>
+        <div class="col-md-4 text-center text-md-end">
+            <a href="{{ url_for('add_skill') }}"
+                class="btn btn-primary rounded-pill px-4 py-2 mt-3 shadow-sm fw-semibold"><i
+                    class="fa-solid fa-plus me-2"></i> Add New Skill</a>
+        </div>
+    </div>
+
+    <!-- Dashboard Tabs -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white dashboard-container p-4">
+        <ul class="nav nav-pills mb-5 d-flex justify-content-center border-bottom pb-4" id="dashboardTabs"
+            role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active rounded-pill px-4 py-2 fw-semibold mx-1" id="my-skills-tab"
+                    data-bs-toggle="pill" data-bs-target="#my-skills">My Skills</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link rounded-pill px-4 py-2 fw-semibold mx-1 position-relative" id="incoming-tab"
+                    data-bs-toggle="pill" data-bs-target="#incoming">
+                    Incoming Requests
+                    {% if incoming_requests|selectattr('status', 'equalto', 'pending')|list|length > 0 %}
+                    <span
+                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger shadow-sm mt-1 ms-n1">
+                        {{ incoming_requests|selectattr('status', 'equalto', 'pending')|list|length }}
+                    </span>
+                    {% endif %}
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link rounded-pill px-4 py-2 fw-semibold mx-1" id="sent-tab" data-bs-toggle="pill"
+                    data-bs-target="#sent">Sent Requests</button>
+            </li>
+        </ul>
+
+        <div class="tab-content pt-2" id="dashboardTabContent">
+            <!-- My Skills Tab -->
+            <div class="tab-pane fade show active" id="my-skills">
+                <div class="row g-4">
+                    {% if my_skills %}
+                    {% for skill in my_skills %}
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm skill-card p-4 rounded-3xl">
+                            <div class="d-flex justify-content-between mb-3 align-items-start">
+                                <span class="badge bg-soft-primary text-primary rounded-pill px-3 py-2 small">{{
+                                    skill.category }}</span>
+                                <span class="badge bg-soft-secondary text-secondary rounded-pill px-3 py-1 x-small">{{
+                                    skill.level }}</span>
+                            </div>
+                            <h5 class="fw-bold mb-3 fs-5">{{ skill.skill_name }}</h5>
+                            <p class="text-muted small mb-4 line-clamp-3">{{ skill.description }}</p>
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <span class="text-muted x-small"><i class="fa-regular fa-calendar me-1"></i> {{
+                                    skill.created_at.strftime('%b %d, %Y') }}</span>
+                                <a href="{{ url_for('skill_detail', id=skill.id) }}"
+                                    class="btn btn-sm btn-link text-decoration-none fw-bold p-0">View Details <i
+                                        class="fa-solid fa-chevron-right ms-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="col-12 py-5 text-center">
+                        <div class="empty-state-icon mb-4"><i class="fa-solid fa-list-ul fs-1 opacity-25"></i></div>
+                        <h5 class="fw-bold mb-3">No skills added yet.</h5>
+                        <p class="text-muted small">Share your knowledge with others to build a solid profile.</p>
+                        <a href="{{ url_for('add_skill') }}"
+                            class="btn btn-outline-primary btn-sm rounded-pill px-4 mt-3">Add Your First Skill</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Incoming Requests Tab -->
+            <div class="tab-pane fade" id="incoming">
+                <div class="table-responsive rounded-3 overflow-hidden border">
+                    <table class="table table-hover align-middle mb-0 dashboard-table">
+                        <thead class="bg-light bg-opacity-75">
+                            <tr class="small text-muted fw-bold border-0">
+                                <th class="px-4 py-3 border-0">Skill Requested</th>
+                                <th class="px-4 py-3 border-0">Requester</th>
+                                <th class="px-4 py-3 border-0">Status</th>
+                                <th class="px-4 py-3 border-0 text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if incoming_requests %}
+                            {% for r in incoming_requests %}
+                            <tr class="text-dark small border-bottom">
+                                <td class="px-4 py-4 border-0">
+                                    <div class="fw-bold mb-1">{{ r.skill_name }}</div>
+                                    <div class="text-muted text-truncate italic-font" style="max-width: 250px;">"{{
+                                        r.message }}"</div>
+                                </td>
+                                <td class="px-4 py-4 border-0">
+                                    <div class="fw-semibold">{{ r.requester_name }}</div>
+                                    <div class="x-small text-muted mb-0"><i
+                                            class="fa-regular fa-envelope me-1 opacity-50"></i> {{ r.requester_email }}
+                                    </div>
+                                </td>
+                                <td class="px-4 py-4 border-0">
+                                    {% if r.status == 'accepted' %}
+                                    <span
+                                        class="badge border border-success text-success bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Accepted</span>
+                                    {% elif r.status == 'rejected' %}
+                                    <span
+                                        class="badge border border-danger text-danger bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Rejected</span>
+                                    {% else %}
+                                    <span
+                                        class="badge border border-warning text-warning bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-4 border-0 text-end">
+                                    {% if r.status == 'pending' %}
+                                    <form action="{{ url_for('accept_request', request_id=r.id) }}" method="POST"
+                                        class="d-inline-block">
+                                        <button type="submit"
+                                            class="btn btn-success btn-sm rounded-pill px-3 py-1 me-1 shadow-sm-hover border-0"><i
+                                                class="fa-solid fa-check small me-1"></i> Accept</button>
+                                    </form>
+                                    <form action="{{ url_for('reject_request', request_id=r.id) }}" method="POST"
+                                        class="d-inline-block">
+                                        <button type="submit"
+                                            class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 shadow-sm-hover border-0"><i
+                                                class="fa-solid fa-xmark small me-1"></i> Reject</button>
+                                    </form>
+                                    {% elif r.status == 'accepted' %}
+                                    <form action="{{ url_for('start_chat', request_id=r.id) }}" method="POST"
+                                        class="d-inline-block">
+                                        <button type="submit"
+                                            class="btn btn-primary btn-sm rounded-pill px-3 py-1 shadow-sm-hover border-0">
+                                            <i class="fa-solid fa-comment-dots small me-1"></i> Chat
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-muted small opacity-50"><i
+                                            class="fa-solid fa-check-double me-1"></i> Responded</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="mb-3"><i class="fa-solid fa-message-arrow-down fs-1 opacity-25"></i>
+                                    </div>
+                                    <p class="text-muted mb-0 small italic-font">No incoming requests yet. They'll show
+                                        up here when others find your skills.</p>
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sent Requests Tab -->
+            <div class="tab-pane fade" id="sent">
+                <div class="table-responsive rounded-3 overflow-hidden border">
+                    <table class="table table-hover align-middle mb-0 dashboard-table">
+                        <thead class="bg-light bg-opacity-75">
+                            <tr class="small text-muted fw-bold border-0">
+                                <th class="px-4 py-3 border-0">Skill Name</th>
+                                <th class="px-4 py-3 border-0">Owner</th>
+                                <th class="px-4 py-3 border-0">Status</th>
+                                <th class="px-4 py-3 border-0">Date Sent</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if outgoing_requests %}
+                            {% for r in outgoing_requests %}
+                            <tr class="text-dark small border-bottom">
+                                <td class="px-4 py-4 border-0">
+                                    <div class="fw-bold mb-0">{{ r.skill_name }}</div>
+                                </td>
+                                <td class="px-4 py-4 border-0">
+                                    <div class="fw-semibold">{{ r.owner_name }}</div>
+                                </td>
+                                <td class="px-4 py-4 border-0">
+                                    {% if r.status == 'accepted' %}
+                                    <span
+                                        class="badge border border-success text-success bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Accepted</span>
+                                    <form action="{{ url_for('start_chat', request_id=r.id) }}" method="POST"
+                                        class="d-inline-block ms-2">
+                                        <button type="submit"
+                                            class="btn btn-sm btn-link text-primary p-0 text-decoration-none fw-bold">
+                                            Chat <i class="fa-solid fa-chevron-right small"></i>
+                                        </button>
+                                    </form>
+                                    {% elif r.status == 'rejected' %}
+                                    <span
+                                        class="badge border border-danger text-danger bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Rejected</span>
+                                    {% else %}
+                                    <span
+                                        class="badge border border-warning text-warning bg-white-soft rounded-pill px-3 py-1 shadow-sm-inset border-opacity-25">Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-4 py-4 border-0">
+                                    <span class="text-muted x-small italic-font">{{ r.created_at.strftime('%b %d,
+                                        %H:%M') }}</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5">
+                                    <div class="mb-3"><i class="fa-solid fa-paper-plane fs-1 opacity-25"></i></div>
+                                    <p class="text-muted mb-0 small italic-font">You haven't sent any requests yet.
+                                        Start exploring skills today!</p>
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

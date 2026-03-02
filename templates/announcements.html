@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Announcements{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-5 align-items-center">
+        <div class="col-md-7">
+            <h1 class="fw-bold mb-2">Campus <span class="text-primary">Announcements</span></h1>
+            <p class="text-muted mb-0">Stay updated with study groups, workshops, and collaboration opportunities.</p>
+        </div>
+        <div class="col-md-5 d-flex justify-content-md-end mt-3 mt-md-0">
+            {% if session['user_id'] %}
+            <a href="{{ url_for('add_announcement') }}" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i>Post Announcement
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="row mb-4">
+        <div class="col-lg-6 mx-auto">
+            <form action="{{ url_for('announcements') }}" method="GET"
+                class="input-group search-bar shadow-sm rounded-pill overflow-hidden bg-white">
+                <input type="text" name="search" class="form-control border-0 py-3 px-4"
+                    placeholder="Search announcements..." value="{{ search_query }}">
+                <button class="btn btn-primary px-4 border-0" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    {% if announcements %}
+    <div class="row g-4">
+        {% for announcement in announcements %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm hover-lift transition-all">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-primary-subtle text-primary border-0 rounded-pill px-3 py-2">
+                            <i class="fa-solid fa-bullhorn me-1 small"></i> Update
+                        </span>
+                        <small class="text-muted"><i class="fa-regular fa-clock me-1"></i> {{
+                            announcement.created_at.strftime('%b %d') }}</small>
+                    </div>
+                    <h5 class="card-title fw-bold mb-3 h4">{{ announcement.title }}</h5>
+                    <p class="card-text text-secondary mb-4">
+                        {{ announcement.content[:150] }}{% if announcement.content|length > 150 %}...{% endif %}
+                    </p>
+                    <div class="d-flex align-items-center pt-3 border-top mt-auto">
+                        <div class="avatar-sm bg-light rounded-circle text-primary d-flex align-items-center justify-content-center me-2"
+                            style="width: 32px; height: 32px;">
+                            <i class="fa-solid fa-user small"></i>
+                        </div>
+                        <div class="small">
+                            <p class="mb-0 fw-semibold text-dark">{{ announcement.author_name }}</p>
+                            <p class="mb-0 text-muted smaller">{{ announcement.author_dept or 'Community Member' }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5 my-5">
+        <div class="display-1 text-muted opacity-25 mb-4">
+            <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h3 class="fw-bold">No announcements found</h3>
+        <p class="text-muted">Be the first to share something with the community!</p>
+        {% if session['user_id'] %}
+        <a href="{{ url_for('add_announcement') }}" class="btn btn-primary rounded-pill px-4 mt-3">Post Now</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, .1) !important;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .bg-primary-subtle {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+
+    .smaller {
+        font-size: 0.75rem;
+    }
+</style>
+{% endblock %}

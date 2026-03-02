@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Explore New Skills{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <div class="row mb-5 justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="fw-bold mb-3 fs-1">What would you like to <span class="text-secondary italic-font">learn?</span>
+            </h1>
+            <p class="text-muted small px-lg-5 opacity-75">Explore skills added by your community and send requests to
+                experts.</p>
+        </div>
+    </div>
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden p-4 p-lg-5 bg-white mb-5">
+                <form action="{{ url_for('browse') }}" method="GET" class="search-form-container">
+                    <div
+                        class="input-group mb-4 bg-white shadow-lg rounded-pill p-2 border-light-subtle overflow-hidden">
+                        <span class="input-group-text bg-white border-0 ps-4 text-muted"><i
+                                class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" name="search" class="form-control border-0 shadow-none px-3"
+                            placeholder="Search topics (Coding, Arts, Business)...">
+                        <button class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm-hover" type="submit">Let's
+                            Find Expert</button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p class="small text-muted mb-4 fw-bold text-uppercase opacity-50 letter-spacing-1">Trending Topics
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{{ url_for('browse', category='Programming') }}"
+                            class="btn btn-sm btn-soft-primary px-4 py-2 border-primary rounded-pill fw-semibold border-opacity-25 transition-all scale-hover">Programming</a>
+                        <a href="{{ url_for('browse', category='Design') }}"
+                            class="btn btn-sm btn-soft-secondary px-4 py-2 border-secondary rounded-pill fw-semibold border-opacity-25 transition-all scale-hover">UI
+                            Design</a>
+                        <a href="{{ url_for('browse', category='Music') }}"
+                            class="btn btn-sm btn-soft-info px-4 py-2 border-info rounded-pill fw-semibold border-opacity-25 transition-all scale-hover">Guitar
+                            Basics</a>
+                        <a href="{{ url_for('browse', category='Languages') }}"
+                            class="btn btn-sm btn-soft-success px-4 py-2 border-success rounded-pill fw-semibold border-opacity-25 transition-all scale-hover">Spanish
+                            101</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center py-5">
+                <img src="https://images.unsplash.com/photo-1549416878-b9ca35c2d47b?auto=format&fit=crop&q=80&w=400"
+                    alt="Students growing"
+                    class="img-fluid rounded-4 shadow-heavy mb-4 opacity-75 grayscale-hover transition-all"
+                    style="max-height: 250px;">
+                <p class="text-muted small italic-font">Pro-tip: Can't find what you need? Reach out to your student
+                    council to request a class!</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

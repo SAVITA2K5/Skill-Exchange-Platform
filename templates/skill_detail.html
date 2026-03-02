@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ skill.skill_name }}{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <div class="row g-5">
+        <!-- Skill Detail Content -->
+        <div class="col-lg-8">
+            <nav aria-label="breadcrumb" class="mb-4">
+                <ol class="breadcrumb mb-0 py-2">
+                    <li class="breadcrumb-item"><a href="{{ url_for('browse') }}"
+                            class="text-decoration-none text-muted small">Browse Skills</a></li>
+                    <li class="breadcrumb-item active small" aria-current="page">{{ skill.skill_name }}</li>
+                </ol>
+            </nav>
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden p-4 p-lg-5 bg-white">
+                <div class="card-body p-0">
+                    <div class="d-flex justify-content-between mb-4 flex-wrap gap-2">
+                        <span class="badge bg-soft-primary text-primary rounded-pill px-4 py-2 small fw-bold">{{
+                            skill.category }}</span>
+                        <div class="d-flex align-items-center mb-1">
+                            <span
+                                class="badge bg-soft-secondary text-secondary rounded-pill px-4 py-2 x-small fw-semibold me-2">{{
+                                skill.level }}</span>
+                            <span class="text-muted x-small italic-font opacity-50"><i
+                                    class="fa-regular fa-clock me-1"></i> Posted on {{ skill.created_at.strftime('%b %d,
+                                %Y') }}</span>
+                        </div>
+                    </div>
+                    <h1 class="fw-bold mb-4 fs-1">{{ skill.skill_name }}</h1>
+                    <div
+                        class="description-section mb-5 py-4 px-3 bg-light bg-opacity-50 rounded-4 border-start border-primary border-4">
+                        <h5 class="fw-bold mb-3 fs-5">Description</h5>
+                        <p class="text-muted small mb-0 lh-lg">{{ skill.description }}</p>
+                    </div>
+                    <div class="availability-section mb-5">
+                        <h5 class="fw-bold mb-3 fs-5">Availability</h5>
+                        <div class="d-flex align-items-center">
+                            <span class="badge bg-soft-info text-info rounded-pill px-4 py-2 small fw-bold"><i
+                                    class="fa-regular fa-calendar-check me-2 opacity-50"></i> {{ skill.availability
+                                }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Interaction Panel (Right) -->
+        <div class="col-lg-4">
+            <!-- Owner Info Card -->
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4 p-4 bg-white interaction-card">
+                <h5 class="fw-bold mb-4 fs-5 text-center text-lg-start">The Expert</h5>
+                <div class="d-flex align-items-center mb-4 pb-4 border-bottom">
+                    <div class="avatar-wrapper me-3">
+                        <div class="bg-soft-primary text-primary rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 60px; height: 60px; font-size: 1.5rem;">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1 fs-5">{{ skill.owner_name }}</h6>
+                        <p class="text-muted small mb-0 opacity-75 italic-font">{{ skill.owner_dept }} | {{
+                            skill.owner_year }}</p>
+                    </div>
+                </div>
+
+                <!-- Request Logic -->
+                {% if not session['user_id'] %}
+                <div class="text-center py-4 bg-soft-warning rounded-4 mb-2">
+                    <p class="text-dark small mb-3 italic-font">Want to learn this skill? Log in to send a request.</p>
+                    <a href="{{ url_for('login') }}"
+                        class="btn btn-primary rounded-pill px-5 fw-bold shadow-sm-hover scale-hover transition-all">Log
+                        In Now</a>
+                </div>
+                {% elif skill.user_id == session['user_id'] %}
+                <div class="text-center py-4 bg-soft-primary rounded-4 mb-2">
+                    <p class="text-primary small mb-0 fw-semibold"><i class="fa-solid fa-circle-info me-1"></i> This is
+                        your own skill listing.</p>
+                    <a href="{{ url_for('dashboard') }}"
+                        class="btn btn-link btn-sm text-decoration-none text-muted small mt-2 opacity-50 scale-hover">Manage
+                        in Dashboard</a>
+                </div>
+                {% elif existing_request %}
+                <div
+                    class="text-center py-4 {% if existing_request.status == 'accepted' %}bg-soft-success{% elif existing_request.status == 'rejected' %}bg-soft-danger{% else %}bg-soft-info{% endif %} rounded-4 mb-2">
+                    <p class="small mb-1 fw-bold italic-font">Request Sent: {{ existing_request.status|capitalize }}</p>
+                    <p class="text-muted x-small mb-0 opacity-75">Check your <a href="{{ url_for('dashboard') }}"
+                            class="text-decoration-none">dashboard</a> for updates.</p>
+                </div>
+                {% else %}
+                <form action="{{ url_for('send_request', skill_id=skill.id) }}" method="POST">
+                    <div class="mb-4">
+                        <label for="message" class="form-label small fw-bold text-muted mb-2 px-1">Personal
+                            Introduction</label>
+                        <textarea class="form-control rounded-4 px-3 py-2 shadow-sm italic-font" id="message"
+                            name="message" rows="3" placeholder="Tell them why you want to learn this..."></textarea>
+                    </div>
+                    <button type="submit"
+                        class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow-lg scale-hover transition-all">Send
+                        Exchange Request <i class="fa-solid fa-paper-plane ms-2 small"></i></button>
+                </form>
+                <p class="text-center x-small text-muted mt-3 italic-font">Sending a request starts a private chat after
+                    acceptance.</p>
+                {% endif %}
+            </div>
+            <!-- Back Action -->
+            <a href="{{ url_for('browse') }}"
+                class="btn btn-outline-secondary w-100 rounded-pill py-2 border-light-subtle small fw-semibold scale-hover transition-all"><i
+                    class="fa-solid fa-chevron-left me-2 x-small"></i> Back to All Skills</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Skill{% endblock %}
+
+{% block content %}
+<div class="container py-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden p-4 p-lg-5 bg-white">
+                <div class="card-body p-0">
+                    <div class="header-container mb-4">
+                        <h2 class="fw-bold text-dark fs-2 mb-2">List a New Skill</h2>
+                        <p class="text-muted small">Help your college peers by sharing your expertise.</p>
+                    </div>
+                    <form action="{{ url_for('add_skill') }}" method="POST" class="needs-validation" novalidate>
+                        <div class="row g-4">
+                            <!-- Skill Name -->
+                            <div class="col-md-12">
+                                <div class="form-floating">
+                                    <input type="text"
+                                        class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                        id="skill_name" name="skill_name" placeholder="Skill Name" required
+                                        minlength="3">
+                                    <label for="skill_name" class="px-4 opacity-75">Skill Name (e.g., Python Basics, UI
+                                        Design)</label>
+                                    <div class="invalid-feedback px-3">Please provide a valid skill name.</div>
+                                </div>
+                            </div>
+                            <!-- Category & Level -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select rounded-pill px-4 shadow-sm border-light-subtle"
+                                        id="category" name="category" required>
+                                        <option value="" selected disabled>Select Category</option>
+                                        <option value="Programming">Programming</option>
+                                        <option value="Design">Design</option>
+                                        <option value="Business">Business</option>
+                                        <option value="Music">Music</option>
+                                        <option value="Languages">Languages</option>
+                                        <option value="Academics">Academics</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <label for="category" class="px-4 opacity-75">Category</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select rounded-pill px-4 shadow-sm border-light-subtle"
+                                        id="level" name="level" required>
+                                        <option value="" selected disabled>Select Level</option>
+                                        <option value="Beginner">Beginner</option>
+                                        <option value="Intermediate">Intermediate</option>
+                                        <option value="Advanced">Advanced</option>
+                                        <option value="Expert">Expert</option>
+                                    </select>
+                                    <label for="level" class="px-4 opacity-75">Proficiency Level</label>
+                                </div>
+                            </div>
+                            <!-- Description -->
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control rounded-4 px-4 py-3 shadow-sm border-light-subtle"
+                                        id="description" name="description" placeholder="Description"
+                                        style="height: 150px" required minlength="10"></textarea>
+                                    <label for="description" class="px-4 opacity-75">Describe what you can
+                                        teach...</label>
+                                    <div class="invalid-feedback px-3">Description must be at least 10 characters.</div>
+                                </div>
+                            </div>
+                            <!-- Availability -->
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <input type="text"
+                                        class="form-control rounded-pill px-4 shadow-sm border-light-subtle"
+                                        id="availability" name="availability" placeholder="Availability" required>
+                                    <label for="availability" class="px-4 opacity-75">Availability (e.g., Weekends,
+                                        Evenings, 2 hrs/week)</label>
+                                </div>
+                            </div>
+                            <!-- Actions -->
+                            <div class="col-12 mt-4">
+                                <button class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-bold shadow-lg"
+                                    type="submit">Submit Skill <i
+                                        class="fa-solid fa-cloud-arrow-up ms-2 scale-hover"></i></button>
+                                <a href="{{ url_for('dashboard') }}"
+                                    class="btn btn-link w-100 text-decoration-none mt-2 text-muted small hover-primary italic-font">Discard
+                                    and Back</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
