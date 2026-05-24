@@ -5,7 +5,7 @@ from mysql.connector import Error
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',  # Default MySQL user
-    'password': 'savita@2026',  # Default MySQL password (often empty)
+    'password': '',  # Default MySQL password (often empty)
     'database': 'skill_exchange_db'
 }
 
