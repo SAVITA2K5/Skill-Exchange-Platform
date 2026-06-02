@@ -4,8 +4,8 @@ from mysql.connector import Error
 # Database connection configuration
 DB_CONFIG = {
     'host': 'localhost',
-    'user': 'root',  # Default MySQL user
-    'password': '',  # Default MySQL password (often empty)
+    'user': 'your_username',  # Default MySQL user
+    'password': 'your_password',  # Default MySQL password (often empty)
     'database': 'skill_exchange_db'
 }
 
